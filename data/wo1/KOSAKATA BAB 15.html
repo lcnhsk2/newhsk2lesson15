@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HSK 2 Bab 15 – 我想再去一次中国 | Flashcard & Kuis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #38bdf8 100%);
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 250, 240, 0.97);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+            overflow: hidden;
+            padding: 20px 25px 35px;
+            backdrop-filter: blur(2px);
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(120deg, #0c4a6e, #0284c7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .watermark {
+            font-size: 0.9rem;
+            color: #0284c7;
+            font-weight: bold;
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 40px;
+            margin-top: 8px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #7dd3fc;
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: #e0f2fe;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 10px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0c4a6e;
+            font-family: 'Arial', sans-serif;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .tab-btn.active {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 6px 12px rgba(2,132,199,0.3);
+        }
+        .tab-content {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .flashcard-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card {
+            background: #fffaf0;
+            border-radius: 60px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2), inset 0 1px 2px white;
+            padding: 40px 25px;
+            text-align: center;
+            width: 100%;
+            max-width: 650px;
+            margin: 20px auto;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 3px solid #7dd3fc;
+        }
+        .card:hover { transform: scale(1.02); background: #f0f9ff; }
+        .card-hanzi {
+            font-family: 'Simsun', '宋体', 'Times New Roman', serif;
+            font-size: 5rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+        .card-pinyin {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.9rem;
+            color: #2c5282;
+            margin: 12px 0;
+            font-weight: 500;
+        }
+        .card-arti {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.5rem;
+            background: #e0f2fe;
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 50px;
+            color: #0c4a6e;
+        }
+        .info-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            color: #5b6e8c;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        button {
+            background: #38bdf8;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+            transition: 0.1s;
+            color: white;
+            box-shadow: 0 4px 0 #0284c7;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #0284c7;
+        }
+        .shuffle-btn { background: #3b82f6; box-shadow: 0 4px 0 #1e40af; }
+        .checklist-btn { background: #10b981; box-shadow: 0 4px 0 #047857; }
+        .review-badge {
+            margin-top: 12px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .mark-info {
+            background: #bae6fd;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #0c4a6e;
+        }
+        .counter {
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            background: #e2e8f0;
+            padding: 5px 18px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .quiz-area { text-align: center; }
+        .timer-bar {
+            background: #f0f9ff;
+            padding: 10px 20px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .timer-label { font-weight: bold; background: #7dd3fc; padding: 5px 15px; border-radius: 40px; color: #0c4a6e; }
+        .progress-container { flex: 2; background-color: #e2e8f0; border-radius: 30px; height: 18px; overflow: hidden; }
+        .time-progress { width: 100%; height: 100%; background: linear-gradient(90deg, #38bdf8, #0284c7); border-radius: 30px; transition: width 0.1s linear; }
+        .time-warning { background: linear-gradient(90deg, #ef4444, #f97316); }
+        .timer-digit { font-family: monospace; font-size: 1.6rem; font-weight: 800; background: #0f172a; color: #fef9c3; padding: 4px 18px; border-radius: 50px; min-width: 100px; }
+        .quiz-question { background: #f0f9ff; border-radius: 70px; padding: 25px; margin: 15px 0; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+        .quiz-arti { font-family: 'Arial', sans-serif; font-size: 2rem; font-weight: bold; color: #0c4a6e; background: #bae6fd; display: inline-block; padding: 10px 30px; border-radius: 60px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin: 25px 0; }
+        .quiz-option {
+            font-family: 'Simsun', '宋体', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+            border: 3px solid #7dd3fc;
+            border-radius: 70px;
+            padding: 14px 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            text-align: center;
+            color: #0c4a6e;
+            box-shadow: 0 5px 0 #0284c7;
+        }
+        .quiz-option:hover:not(:disabled) { transform: translateY(-2px); background: #bae6fd; }
+        .quiz-option:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #0284c7; }
+        .disabled-opt { opacity: 0.6; cursor: not-allowed; }
+        .feedback { font-family: 'Arial', sans-serif; font-size: 1.2rem; padding: 12px; border-radius: 50px; margin: 15px 0; background: #f1f5f9; font-weight: bold; }
+        .score-area { font-family: 'Arial', sans-serif; font-size: 1.2rem; background: #7dd3fc; display: inline-block; padding: 6px 22px; border-radius: 40px; margin-bottom: 12px; color: #0c4a6e; }
+        .quiz-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .next-quiz { background: #10b981; box-shadow: 0 4px 0 #047857; }
+        .reset-quiz { background: #ef4444; box-shadow: 0 4px 0 #b91c1c; }
+        .repeat-wrong { background: #8b5cf6; box-shadow: 0 4px 0 #5b21b6; }
+        footer { text-align: center; margin-top: 30px; font-size: 0.75rem; color: #5b6e8c; }
+
+        @media (max-width: 640px) {
+            .card-hanzi { font-size: 3rem; }
+            .quiz-arti { font-size: 1.4rem; }
+            .quiz-option { font-size: 1.1rem; padding: 10px 5px; }
+            .tab-btn { font-size: 1rem; padding: 6px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="title-section">
+        <h1>✈️ HSK 2 Bab 15 – 我想再去一次中国</h1>
+        <div class="watermark">Berdasarkan TB & WB Lesson 15 | Flashcard + Kuis</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="flashcard">✨ FLASHCARD ✨</button>
+        <button class="tab-btn" data-tab="quiz">🎯 KUIS HANZI 🎯</button>
+    </div>
+
+    <!-- FLASHCARD -->
+    <div id="flashcardTab" class="tab-content active">
+        <div class="flashcard-area">
+            <div class="card" id="flashcardCard">
+                <div class="card-hanzi" id="cardHanzi">...</div>
+                <div class="card-pinyin" id="cardPinyin" style="display: none;"></div>
+                <div class="card-arti" id="cardArti" style="display: none;"></div>
+                <div class="info-text">✨ Klik kartu untuk lihat Pinyin & Arti ✨</div>
+            </div>
+            <div class="nav-buttons">
+                <button id="prevCardBtn">◀ Sebelumnya</button>
+                <button id="nextCardBtn">Selanjutnya ▶</button>
+                <button id="shuffleFlashBtn" class="shuffle-btn">🔄 Acak Kartu</button>
+                <button id="markReviewBtn" class="checklist-btn">✅ Tandai Ulang</button>
+                <button id="showMarkedBtn" class="checklist-btn">⭐ Tertandai</button>
+                <button id="showAllFlashBtn" class="shuffle-btn">📋 Semua Kartu</button>
+            </div>
+            <div class="review-badge">
+                <span class="mark-info" id="markedCountBadge">📌 Tertandai: 0</span>
+                <span class="counter" id="flashCounter">Kartu 1 / 60</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- KUIS -->
+    <div id="quizTab" class="tab-content">
+        <div class="quiz-area">
+            <div class="score-area">🏆 SKOR: <span id="quizScore">0</span> / <span id="totalQuizCount">60</span></div>
+            <div class="timer-bar">
+                <span class="timer-label">⏱ WAKTU</span>
+                <div class="progress-container">
+                    <div class="time-progress" id="timeProgress" style="width: 100%;"></div>
+                </div>
+                <span class="timer-digit" id="timerDisplay">20 detik</span>
+            </div>
+            <div class="quiz-question">
+                <div class="quiz-arti" id="questionArti">Memperkenalkan</div>
+            </div>
+            <div class="options-grid" id="quizOptionsGrid"></div>
+            <div class="feedback" id="quizFeedback">🌸 Pilih Hanzi yang sesuai dengan arti di atas 🌸</div>
+            <div class="quiz-buttons">
+                <button id="nextQuizBtn" class="next-quiz">▶ Soal Berikutnya</button>
+                <button id="resetQuizBtn" class="reset-quiz">🔄 Mulai Baru</button>
+                <button id="repeatWrongBtn" class="repeat-wrong">🔁 Ulangi Soal Salah</button>
+            </div>
+        </div>
+    </div>
+    <footer>⭐ Flashcard: klik centang untuk tandai hafalan ulang | Kuis: timer 20 detik + suara & ulang soal salah</footer>
+</div>
+
+<script>
+    // ======================= KOSAKATA BAB 15 =======================
+    // Diambil dari file KOSAKATA BAB 15.txt
+    const vocabulary = [
+        // Kata Benda
+        { hanzi: "姓名", pinyin: "xìngmíng", arti: "nama lengkap (nama keluarga + nama)" },
+        { hanzi: "门票", pinyin: "ménpiào", arti: "tiket masuk (wisata)" },
+        { hanzi: "机票", pinyin: "jīpiào", arti: "tiket pesawat" },
+        { hanzi: "机场", pinyin: "jīchǎng", arti: "bandara" },
+        { hanzi: "飞机", pinyin: "fēijī", arti: "pesawat terbang" },
+        { hanzi: "烤鸭", pinyin: "kǎoyā", arti: "bebek panggang (Peking duck)" },
+        { hanzi: "高中", pinyin: "gāozhōng", arti: "SMA / sekolah menengah atas" },
+        { hanzi: "大学", pinyin: "dàxué", arti: "universitas" },
+        { hanzi: "同学", pinyin: "tóngxué", arti: "teman sekelas / teman sekolah" },
+        { hanzi: "高中同学", pinyin: "gāozhōng tóngxué", arti: "teman SMA" },
+        { hanzi: "路", pinyin: "lù", arti: "jalan / cara" },
+        { hanzi: "鸟", pinyin: "niǎo", arti: "burung" },
+        { hanzi: "出国", pinyin: "chūguó", arti: "pergi ke luar negeri" },
+        { hanzi: "出门", pinyin: "chūmén", arti: "pergi keluar rumah / berangkat" },
+        { hanzi: "颐和园", pinyin: "Yíhéyuán", arti: "Istana Musim Panas (Beijing)" },
+        { hanzi: "星期", pinyin: "xīngqī", arti: "minggu" },
+        { hanzi: "姐姐", pinyin: "jiějie", arti: "kakak perempuan" },
+        // Kata Kerja
+        { hanzi: "好像", pinyin: "hǎoxiàng", arti: "sepertinya / tampak seperti / mirip" },
+        { hanzi: "考", pinyin: "kǎo", arti: "mengikuti ujian / menguji" },
+        { hanzi: "考完", pinyin: "kǎowán", arti: "selesai ujian" },
+        { hanzi: "做完", pinyin: "zuòwán", arti: "selesai mengerjakan" },
+        { hanzi: "飞", pinyin: "fēi", arti: "terbang" },
+        { hanzi: "介绍", pinyin: "jièshào", arti: "memperkenalkan" },
+        { hanzi: "旅游", pinyin: "lǚyóu", arti: "berwisata / bepergian" },
+        { hanzi: "回家", pinyin: "huíjiā", arti: "pulang ke rumah" },
+        { hanzi: "来", pinyin: "lái", arti: "datang" },
+        { hanzi: "去", pinyin: "qù", arti: "pergi" },
+        { hanzi: "买", pinyin: "mǎi", arti: "membeli" },
+        { hanzi: "卖", pinyin: "mài", arti: "menjual" },
+        // Kata Sifat
+        { hanzi: "便宜", pinyin: "piányi", arti: "murah" },
+        { hanzi: "贵", pinyin: "guì", arti: "mahal" },
+        { hanzi: "高兴", pinyin: "gāoxìng", arti: "senang" },
+        { hanzi: "有意思", pinyin: "yǒu yìsi", arti: "menarik" },
+        { hanzi: "没意思", pinyin: "méi yìsi", arti: "membosankan" },
+        { hanzi: "快", pinyin: "kuài", arti: "cepat" },
+        { hanzi: "慢", pinyin: "màn", arti: "lambat" },
+        { hanzi: "多", pinyin: "duō", arti: "banyak" },
+        { hanzi: "少", pinyin: "shǎo", arti: "sedikit" },
+        // Kata Keterangan & Partikel
+        { hanzi: "再", pinyin: "zài", arti: "lagi (pengulangan di masa depan)" },
+        { hanzi: "还", pinyin: "hái", arti: "masih / bahkan / juga" },
+        { hanzi: "也", pinyin: "yě", arti: "juga" },
+        { hanzi: "都", pinyin: "dōu", arti: "semuanya" },
+        { hanzi: "就", pinyin: "jiù", arti: "maka / segera" },
+        { hanzi: "已经", pinyin: "yǐjīng", arti: "sudah" },
+        { hanzi: "马上", pinyin: "mǎshàng", arti: "segera" },
+        { hanzi: "可能", pinyin: "kěnéng", arti: "mungkin" },
+        { hanzi: "真", pinyin: "zhēn", arti: "sungguh" },
+        { hanzi: "太", pinyin: "tài", arti: "terlalu" },
+        { hanzi: "很", pinyin: "hěn", arti: "sangat" },
+        { hanzi: "不到", pinyin: "bú dào", arti: "kurang dari / belum mencapai" },
+        { hanzi: "有", pinyin: "yǒu", arti: "mencapai / sebesar (diikuti jumlah)" },
+        // Kata Tanya
+        { hanzi: "什么", pinyin: "shénme", arti: "apa" },
+        { hanzi: "哪儿", pinyin: "nǎr", arti: "di mana" },
+        { hanzi: "哪里", pinyin: "nǎlǐ", arti: "di mana" },
+        { hanzi: "谁", pinyin: "shéi", arti: "siapa" },
+        { hanzi: "怎么", pinyin: "zěnme", arti: "bagaimana (cara)" },
+        { hanzi: "怎么样", pinyin: "zěnmeyàng", arti: "bagaimana (keadaan)" },
+        { hanzi: "多少", pinyin: "duōshao", arti: "berapa (jumlah)" },
+        { hanzi: "几", pinyin: "jǐ", arti: "berapa (angka kecil)" },
+        { hanzi: "哪个", pinyin: "nǎge", arti: "yang mana" },
+        // Komplemen Frekuensi
+        { hanzi: "次", pinyin: "cì", arti: "kali (menghitung frekuensi)" },
+        { hanzi: "一次", pinyin: "yī cì", arti: "satu kali" },
+        { hanzi: "两次", pinyin: "liǎng cì", arti: "dua kali" },
+        { hanzi: "几次", pinyin: "jǐ cì", arti: "berapa kali" },
+        { hanzi: "很多次", pinyin: "hěn duō cì", arti: "banyak kali" },
+        // Pola Tata Bahasa
+        { hanzi: "Verba + 数词 + 次", pinyin: "V + number + cì", arti: "Melakukan aksi sebanyak X kali" },
+        { hanzi: "Verba + 过 + 数词 + 次 + Objek", pinyin: "V + guo + number + cì + obj", arti: "Pernah melakukan ... sebanyak X kali" },
+        { hanzi: "Verba + Objek + 数词 + 次", pinyin: "V + obj + number + cì", arti: "... ke orang/tempat itu X kali" },
+        { hanzi: "有 + 数词 + 量词 (+ 没) + ...", pinyin: "yǒu + number + measure (+ méi)", arti: "Mencapai / sudah ... selama / sebesar ..." },
+        { hanzi: "再 + Verba + 一次", pinyin: "zài + V + yī cì", arti: "Lakukan sekali lagi (di masa depan)" },
+        { hanzi: "好像 + ...", pinyin: "hǎoxiàng + ...", arti: "Sepertinya / tampaknya" },
+        // Frasa & Ungkapan
+        { hanzi: "考完试了", pinyin: "kǎowán shì le", arti: "Sudah selesai ujian." },
+        { hanzi: "我想再去一次中国", pinyin: "wǒ xiǎng zài qù yī cì Zhōngguó", arti: "Saya mau pergi ke China sekali lagi." },
+        { hanzi: "你去过几次北京？", pinyin: "nǐ qùguo jǐ cì Běijīng?", arti: "Kamu sudah ke Beijing berapa kali?" },
+        { hanzi: "我已经去过一次了", pinyin: "wǒ yǐjīng qùguo yī cì le", arti: "Saya sudah pernah pergi sekali." },
+        { hanzi: "他一年没回国了", pinyin: "tā yī nián méi huíguó le", arti: "Dia sudah setahun tidak pulang ke negara asalnya." },
+        { hanzi: "不到一年", pinyin: "bú dào yī nián", arti: "Kurang dari satu tahun." },
+        { hanzi: "这次比上次便宜", pinyin: "zhè cì bǐ shàng cì piányi", arti: "Kali ini lebih murah dari sebelumnya." },
+        { hanzi: "我送你去的机场", pinyin: "wǒ sòng nǐ qù de jīchǎng", arti: "Saya mengantarmu ke bandara." },
+        { hanzi: "出门旅游", pinyin: "chūmén lǚyóu", arti: "Pergi berwisata / bepergian." },
+        { hanzi: "多一个朋友多条路", pinyin: "duō yī gè péngyou duō tiáo lù", arti: "Semakin banyak teman, semakin banyak jalan." },
+        { hanzi: "在网上买好门票了", pinyin: "zài wǎngshang mǎi hǎo ménpiào le", arti: "Sudah beli tiket masuk di online." },
+        { hanzi: "他教得很好", pinyin: "tā jiāo de hěn hǎo", arti: "Dia mengajar dengan sangat baik." },
+        { hanzi: "我们每个星期都见面", pinyin: "wǒmen měi gè xīngqī dōu jiànmiàn", arti: "Kami bertemu setiap minggu." }
+    ];
+    const TOTAL_VOCAB = vocabulary.length;
+
+    // ========== FLASHCARD ==========
+    let currentDisplayList = [...vocabulary];
+    let currentFlashIndex = 0;
+    let isFlipped = false;
+    let markedIndices = new Set();
+
+    function updateMarkedBadge() { document.getElementById("markedCountBadge").innerText = `📌 Tertandai: ${markedIndices.size}`; }
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function renderFlashcard() {
+        if (currentDisplayList.length === 0) { document.getElementById("cardHanzi").innerText = "Tidak ada kartu"; return; }
+        const item = currentDisplayList[currentFlashIndex];
+        document.getElementById("cardHanzi").innerText = item.hanzi;
+        const pinyinEl = document.getElementById("cardPinyin");
+        const artiEl = document.getElementById("cardArti");
+        if (!isFlipped) { pinyinEl.style.display = "none"; artiEl.style.display = "none"; }
+        else { pinyinEl.style.display = "block"; artiEl.style.display = "inline-block"; pinyinEl.innerText = item.pinyin; artiEl.innerText = item.arti; }
+        document.getElementById("flashCounter").innerText = `Kartu ${currentFlashIndex+1} / ${currentDisplayList.length}`;
+    }
+    function flipCard() { isFlipped = !isFlipped; renderFlashcard(); }
+    function nextFlash() { if(currentDisplayList.length){ currentFlashIndex = (currentFlashIndex+1)%currentDisplayList.length; isFlipped=false; renderFlashcard(); } }
+    function prevFlash() { if(currentDisplayList.length){ currentFlashIndex = (currentFlashIndex-1+currentDisplayList.length)%currentDisplayList.length; isFlipped=false; renderFlashcard(); } }
+    function toggleMarkCurrent() {
+        if(currentDisplayList.length===0) return;
+        const currentVoc = currentDisplayList[currentFlashIndex];
+        const origIdx = vocabulary.findIndex(v => v.hanzi === currentVoc.hanzi && v.pinyin === currentVoc.pinyin);
+        if(origIdx !== -1){
+            if(markedIndices.has(origIdx)) markedIndices.delete(origIdx);
+            else markedIndices.add(origIdx);
+            updateMarkedBadge();
+            alert(markedIndices.has(origIdx) ? `✅ ${currentVoc.hanzi} ditandai ulang` : `❌ ${currentVoc.hanzi} dihapus dari tandai`);
+        }
+    }
+    function showMarkedOnly() {
+        const markedVoc = [];
+        for(let idx of markedIndices) markedVoc.push(vocabulary[idx]);
+        if(markedVoc.length===0){ alert("Belum ada kartu ditandai. Klik ✅ Tandai Ulang pada kartu."); return; }
+        currentDisplayList = [...markedVoc];
+        currentFlashIndex = 0; isFlipped=false; renderFlashcard();
+    }
+    function showAllFlash() { currentDisplayList = [...vocabulary]; currentFlashIndex=0; isFlipped=false; renderFlashcard(); }
+    function shuffleFlash() { currentDisplayList = shuffleArray([...currentDisplayList]); currentFlashIndex=0; isFlipped=false; renderFlashcard(); }
+
+    // ========== KUIS ==========
+    let audioCtx = null;
+    function initAudio() { if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+    function playTone(freq, dur, vol=0.2) { let ctx=initAudio(); if(ctx.state==='suspended') ctx.resume().then(()=>_play(ctx,freq,dur,vol)).catch(e=>{}); else _play(ctx,freq,dur,vol); }
+    function _play(ctx,freq,dur,vol){ let osc=ctx.createOscillator(), gain=ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value=freq; gain.gain.value=vol; osc.start(); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+dur); osc.stop(ctx.currentTime+dur); }
+    function playCorrect() { playTone(880,0.12,0.25); setTimeout(()=>playTone(1100,0.2,0.25),130); setTimeout(()=>playTone(1320,0.25,0.2),280); }
+    function playWrong() { let ctx=initAudio(); if(ctx.state==='suspended') ctx.resume().then(()=>_playWrong(ctx)).catch(e=>{}); else _playWrong(ctx); }
+    function _playWrong(ctx){ let osc=ctx.createOscillator(), gain=ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value=220; gain.gain.value=0.35; osc.start(); let lfo=ctx.createOscillator(), lfoG=ctx.createGain(); lfo.connect(lfoG); lfoG.connect(gain.gain); lfo.frequency.value=18; lfoG.gain.value=0.25; lfo.start(); gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.5); osc.stop(ctx.currentTime+0.5); lfo.stop(ctx.currentTime+0.5); }
+
+    let quizQuestionsOrder = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let timerInterval = null;
+    let timeLeft = 20;
+    let currentQuestionVocab = null;
+    let currentOptions = [];
+    let wrongIndices = [];
+    let quizMode = "normal";
+    let repeatList = [];
+
+    const quizScoreSpan = document.getElementById("quizScore");
+    const totalQuizSpan = document.getElementById("totalQuizCount");
+    const questionArtiSpan = document.getElementById("questionArti");
+    const optionsGrid = document.getElementById("quizOptionsGrid");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const nextQuizBtn = document.getElementById("nextQuizBtn");
+    const resetQuizBtn = document.getElementById("resetQuizBtn");
+    const repeatWrongBtn = document.getElementById("repeatWrongBtn");
+    const timeProgress = document.getElementById("timeProgress");
+    const timerDisplaySpan = document.getElementById("timerDisplay");
+
+    function stopTimer() { if(timerInterval) clearInterval(timerInterval); timerInterval=null; }
+    function startTimer() {
+        timeLeft=20; updateTimerUI();
+        timerInterval = setInterval(()=>{
+            if(quizAnswered) return;
+            if(timeLeft<=1){ if(!quizAnswered) finishAnswer(false, true); }
+            else { timeLeft--; updateTimerUI(); }
+        },1000);
+    }
+    function updateTimerUI() {
+        timerDisplaySpan.innerText = `${timeLeft} detik`;
+        let percent = (timeLeft/20)*100;
+        timeProgress.style.width=`${percent}%`;
+        if(timeLeft<=5) timeProgress.classList.add("time-warning");
+        else timeProgress.classList.remove("time-warning");
+    }
+
+    function generateOptions(correctHanzi, correctIdx) {
+        let others = vocabulary.filter((_,i)=> i!==correctIdx).map(v=>v.hanzi);
+        others = shuffleArray([...others]);
+        let opts = [correctHanzi];
+        for(let i=0; i<Math.min(3, others.length); i++) opts.push(others[i]);
+        return shuffleArray(opts);
+    }
+    function renderQuizOptions() {
+        optionsGrid.innerHTML = "";
+        currentOptions.forEach(opt => {
+            let btn = document.createElement("button");
+            btn.className = "quiz-option";
+            btn.innerText = opt;
+            btn.style.fontFamily = "'Simsun', '宋体', serif";
+            btn.addEventListener("click", () => checkAnswer(opt));
+            optionsGrid.appendChild(btn);
+        });
+    }
+    function enableOptions(enable) {
+        document.querySelectorAll(".quiz-option").forEach(btn => {
+            if(enable) { btn.disabled=false; btn.classList.remove("disabled-opt"); }
+            else { btn.disabled=true; btn.classList.add("disabled-opt"); }
+        });
+    }
+    function finishAnswer(isCorrect, isTimeout=false) {
+        if(quizAnswered) return;
+        quizAnswered=true;
+        stopTimer();
+        if(isCorrect) { playCorrect(); quizScore++; updateQuizUI(); quizFeedback.innerHTML="✅ BENAR! +1 poin ✅"; quizFeedback.style.background="#d1fae5"; }
+        else { playWrong(); quizFeedback.innerHTML=`❌ SALAH! Hanzi benar: "${currentQuestionVocab.hanzi}" ❌`; quizFeedback.style.background="#fee2e2";
+            if(quizMode==="normal" && !isTimeout) { let wrongIdx = quizQuestionsOrder[currentQIndex]; if(!wrongIndices.includes(wrongIdx)) wrongIndices.push(wrongIdx); } }
+        enableOptions(false);
+    }
+    function checkAnswer(selected) { if(quizAnswered) return; let isCorrect = (selected === currentQuestionVocab.hanzi); finishAnswer(isCorrect, false); }
+    function updateQuizUI() { quizScoreSpan.innerText = quizScore; totalQuizSpan.innerText = (quizMode==="repeat"? repeatList.length : TOTAL_VOCAB); }
+    function loadQuizQuestion() {
+        if(quizMode==="normal" && currentQIndex >= quizQuestionsOrder.length) { endQuiz(); return; }
+        if(quizMode==="repeat" && currentQIndex >= repeatList.length) { endQuiz(); return; }
+        let vocabIdx = (quizMode==="normal") ? quizQuestionsOrder[currentQIndex] : repeatList[currentQIndex];
+        currentQuestionVocab = vocabulary[vocabIdx];
+        questionArtiSpan.innerText = currentQuestionVocab.arti;
+        currentOptions = generateOptions(currentQuestionVocab.hanzi, vocabIdx);
+        renderQuizOptions();
+        quizAnswered=false;
+        enableOptions(true);
+        quizFeedback.innerHTML = "🌸 Pilih Hanzi yang tepat! 🌸";
+        quizFeedback.style.background="#f1f5f9";
+        stopTimer(); startTimer();
+    }
+    function nextQuiz() {
+        if(!quizAnswered && currentQIndex < (quizMode==="normal"?quizQuestionsOrder.length:repeatList.length)) {
+            quizFeedback.innerHTML = "⚠️ Jawab dulu sebelum lanjut! ⚠️"; quizFeedback.style.background="#fef3c7";
+            setTimeout(()=>{ if(!quizAnswered) quizFeedback.style.background="#f1f5f9"; },800);
+            return;
+        }
+        currentQIndex++;
+        if((quizMode==="normal" && currentQIndex<quizQuestionsOrder.length) || (quizMode==="repeat" && currentQIndex<repeatList.length))
+            loadQuizQuestion();
+        else endQuiz();
+    }
+    function endQuiz() {
+        stopTimer(); enableOptions(false);
+        if(quizMode==="normal"){
+            if(wrongIndices.length>0) quizFeedback.innerHTML = `🎉 Selesai! Skor: ${quizScore}/${quizQuestionsOrder.length}. Kamu salah ${wrongIndices.length} soal. Tekan "Ulangi Soal Salah" untuk perbaiki. 🎉`;
+            else quizFeedback.innerHTML = `🎉 SEMPURNA! Skor: ${quizScore}/${quizQuestionsOrder.length} 🎉`;
+        } else {
+            quizFeedback.innerHTML = `🔁 Latihan ulang selesai! Skor: ${quizScore}/${repeatList.length}. Tekan "Mulai Baru" untuk sesi baru. 🔁`;
+        }
+        questionArtiSpan.innerText = "✨ Kuis Selesai ✨";
+        nextQuizBtn.disabled = true;
+    }
+    function resetQuiz() {
+        stopTimer(); quizMode="normal"; wrongIndices=[];
+        let indices = Array.from({length:TOTAL_VOCAB}, (_,i)=>i);
+        quizQuestionsOrder = shuffleArray([...indices]);
+        currentQIndex=0; quizScore=0; quizAnswered=false;
+        updateQuizUI(); loadQuizQuestion(); nextQuizBtn.disabled=false;
+    }
+    function repeatWrong() {
+        if(wrongIndices.length===0){ quizFeedback.innerHTML="✨ Tidak ada soal salah! Kamu hebat ✨"; return; }
+        stopTimer(); quizMode="repeat"; repeatList = [...wrongIndices];
+        currentQIndex=0; quizScore=0; quizAnswered=false;
+        updateQuizUI(); loadQuizQuestion(); nextQuizBtn.disabled=false;
+        quizFeedback.innerHTML = "🔁 Mode Ulang Soal Salah. Kerjakan dengan baik! 🔁";
+    }
+
+    // ========== EVENT LISTENERS ==========
+    document.getElementById("flashcardCard").addEventListener("click", flipCard);
+    document.getElementById("prevCardBtn").addEventListener("click", prevFlash);
+    document.getElementById("nextCardBtn").addEventListener("click", nextFlash);
+    document.getElementById("shuffleFlashBtn").addEventListener("click", shuffleFlash);
+    document.getElementById("markReviewBtn").addEventListener("click", toggleMarkCurrent);
+    document.getElementById("showMarkedBtn").addEventListener("click", showMarkedOnly);
+    document.getElementById("showAllFlashBtn").addEventListener("click", showAllFlash);
+    nextQuizBtn.addEventListener("click", nextQuiz);
+    resetQuizBtn.addEventListener("click", resetQuiz);
+    repeatWrongBtn.addEventListener("click", repeatWrong);
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            let tab = btn.getAttribute("data-tab");
+            document.getElementById("flashcardTab").classList.toggle("active", tab==="flashcard");
+            document.getElementById("quizTab").classList.toggle("active", tab==="quiz");
+            document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+            btn.classList.add("active");
+        });
+    });
+
+    // Inisialisasi
+    function init() {
+        showAllFlash();
+        updateMarkedBadge();
+        resetQuiz();
+        document.body.addEventListener("click", ()=>{
+            if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+        }, {once:true});
+    }
+    init();
+</script>
+</body>
+</html>
